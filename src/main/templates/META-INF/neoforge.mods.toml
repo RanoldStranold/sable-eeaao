@@ -13,7 +13,7 @@ ${mod_description}
 
 Every Sable sub-level receives a permanent force-loading ticket the moment it enters
 the world, so ships, planes and balloons keep simulating whether or not a player is
-nearby. Toggle with /gamerule eeaaoLoadEverything.
+nearby. Toggle with /gamerule ForceloadAllSublevels.
 
 WARNING: this is deliberately unbounded. Every loaded sub-level is physics-simulated
 every tick. On a world with many ships this will cost a great deal of server performance.

@@ -23,7 +23,7 @@ Install it. Every sub-level gets a permanent force-loading ticket as it enters t
 Toggle at runtime, no restart required:
 
 ```
-/gamerule eeaaoLoadEverything false
+/gamerule ForceloadAllSublevels false
 ```
 
 Turning it off immediately releases every ticket this mod added. Tickets added by hand with
@@ -79,4 +79,4 @@ Output lands in `build/libs/`.
 
 ## License
 
-All Rights Reserved. See [LICENSE](LICENSE) for details.
+MIT. See [LICENSE](LICENSE) for details.

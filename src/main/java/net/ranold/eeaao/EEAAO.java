@@ -58,13 +58,13 @@ public class EEAAO {
     }
 
     public static boolean isEnabled(final Level level) {
-        if (EEAAOGameRules.RULE_LOAD_EVERYTHING == null) {
-            return EEAAOGameRules.DEFAULT_LOAD_EVERYTHING;
+        if (EEAAOGameRules.RULE_FORCELOAD_ALL_SUBLEVELS == null) {
+            return EEAAOGameRules.DEFAULT_FORCELOAD_ALL_SUBLEVELS;
         }
-        return level.getGameRules().getBoolean(EEAAOGameRules.RULE_LOAD_EVERYTHING);
+        return level.getGameRules().getBoolean(EEAAOGameRules.RULE_FORCELOAD_ALL_SUBLEVELS);
     }
 
-    /** Called when eeaaoLoadEverything changes, so the toggle takes effect immediately. */
+    /** Called when ForceloadAllSublevels changes, so the toggle takes effect immediately. */
     public static void onToggle(final MinecraftServer server, final boolean enabled) {
         int total = 0;
         for (final ServerLevel level : server.getAllLevels()) {
