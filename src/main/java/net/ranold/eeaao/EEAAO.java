@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import dev.ryanhcode.sable.api.sublevel.ServerSubLevelContainer;
 import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
@@ -14,14 +15,20 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.level.LevelEvent;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import org.slf4j.Logger;
 
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Mod(EEAAO.MODID)
 public class EEAAO {
     public static final String MODID = "eeaao";
     private static final Logger LOGGER = LogUtils.getLogger();
+
+    /** In-progress holding-storage sweeps, one per level. */
+    private static final Map<ResourceKey<Level>, HoldingSubLevelSweeper> SWEEPERS = new ConcurrentHashMap<>();
 
     public EEAAO(final IEventBus modEventBus, final ModContainer modContainer) {
         modEventBus.addListener(this::onCommonSetup);
@@ -54,7 +61,41 @@ public class EEAAO {
         // Anything already present (e.g. sub-levels restored by Sable before we attached)
         if (isEnabled(serverLevel)) {
             applyToLoaded(serverLevel, container, true);
+            startSweep(serverLevel, container, true);
         }
+    }
+
+    @SubscribeEvent
+    public void onLevelUnload(final LevelEvent.Unload event) {
+        if (event.getLevel() instanceof final ServerLevel serverLevel) {
+            SWEEPERS.remove(serverLevel.dimension());
+        }
+    }
+
+    /** Drives the throttled holding-chunk sweep. */
+    @SubscribeEvent
+    public void onLevelTick(final LevelTickEvent.Post event) {
+        if (!(event.getLevel() instanceof final ServerLevel serverLevel)) {
+            return;
+        }
+
+        final HoldingSubLevelSweeper sweeper = SWEEPERS.get(serverLevel.dimension());
+        if (sweeper == null) {
+            return;
+        }
+
+        sweeper.tick();
+        if (sweeper.isFinished()) {
+            SWEEPERS.remove(serverLevel.dimension());
+        }
+    }
+
+    /**
+     * Queues a sweep of Sable's holding storage, replacing any sweep already running for
+     * that level (so rapid gamerule flips do not stack).
+     */
+    private static void startSweep(final ServerLevel level, final ServerSubLevelContainer container, final boolean forcing) {
+        SWEEPERS.put(level.dimension(), new HoldingSubLevelSweeper(level, container, forcing));
     }
 
     public static boolean isEnabled(final Level level) {
@@ -73,8 +114,11 @@ public class EEAAO {
                 continue;
             }
             total += applyToLoaded(level, container, enabled);
+            // Enabling wakes never-visited sub-levels; disabling releases their anchor chunks.
+            startSweep(level, container, enabled);
         }
-        LOGGER.info("EEAAO: {} - {} sub-level ticket(s) changed.", enabled ? "Enabled" : "Disabled", total);
+        LOGGER.info("EEAAO: {} - {} sub-level ticket(s) changed, sweeping holding storage.",
+                enabled ? "Enabled" : "Disabled", total);
     }
 
     /**
