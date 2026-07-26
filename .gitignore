@@ -1,0 +1,26 @@
+# Gradle
+.gradle/
+build/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Workspace
+run/
+repos/
+
+# Third-party mod jars used only for compilation (not ours to redistribute).
+# See README for which jars to drop in here.
+libs/sable-neoforge-*.jar
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude
+claude.md
+CLAUDE.md
+.claude/

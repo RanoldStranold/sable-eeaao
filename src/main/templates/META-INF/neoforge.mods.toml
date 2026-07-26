@@ -1,0 +1,41 @@
+modLoader = "javafml"
+loaderVersion = "${loader_version_range}"
+license = "${mod_license}"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "${mod_name}"
+authors = "${mod_authors}"
+
+description = '''
+${mod_description}
+
+Every Sable sub-level receives a permanent force-loading ticket the moment it enters
+the world, so ships, planes and balloons keep simulating whether or not a player is
+nearby. Toggle with /gamerule eeaaoLoadEverything.
+
+WARNING: this is deliberately unbounded. Every loaded sub-level is physics-simulated
+every tick. On a world with many ships this will cost a great deal of server performance.
+'''
+
+[[dependencies."${mod_id}"]]
+modId = "neoforge"
+type = "required"
+versionRange = "${neo_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "sable"
+type = "required"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
