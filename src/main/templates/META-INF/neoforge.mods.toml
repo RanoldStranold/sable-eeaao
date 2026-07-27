@@ -14,14 +14,15 @@ authors = "${mod_authors}"
 displayTest = "IGNORE_ALL_VERSION"
 
 description = '''
-${mod_description}
+Keeps every sub-level loaded, always - your airships, cars and everything else keep
+running whether a player is nearby or not. Sub-levels that were already frozen get
+woken up too, including ones in parts of the world nobody has visited.
 
-Every Sable sub-level receives a permanent force-loading ticket the moment it enters
-the world, so ships, planes and balloons keep simulating whether or not a player is
-nearby. Toggle with /gamerule forceloadAllSublevels.
+Toggle any time, no restart needed, with /gamerule forceloadAllSublevels (default: true).
+Setting it to false puts everything back to sleep.
 
-WARNING: this is deliberately unbounded. Every loaded sub-level is physics-simulated
-every tick. On a world with many ships this will cost a great deal of server performance.
+WARNING: this costs performance by design. Every loaded sub-level is physics-simulated
+every tick. Keep your sub-level count sensible.
 '''
 
 [[dependencies."${mod_id}"]]
