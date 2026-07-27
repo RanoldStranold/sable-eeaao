@@ -9,7 +9,7 @@ public class EEAAOGameRules {
     public static GameRules.Key<GameRules.BooleanValue> RULE_FORCELOAD_ALL_SUBLEVELS;
 
     public static void register() {
-        RULE_FORCELOAD_ALL_SUBLEVELS = GameRules.register("ForceloadAllSublevels", GameRules.Category.MISC,
+        RULE_FORCELOAD_ALL_SUBLEVELS = GameRules.register("forceloadAllSublevels", GameRules.Category.MISC,
                 GameRules.BooleanValue.create(DEFAULT_FORCELOAD_ALL_SUBLEVELS, (server, value) -> EEAAO.onToggle(server, value.get())));
     }
 }

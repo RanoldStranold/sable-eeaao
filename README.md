@@ -23,7 +23,7 @@ Install it. Every sub-level gets a permanent force-loading ticket as it enters t
 Toggle at runtime, no restart required:
 
 ```
-/gamerule ForceloadAllSublevels false
+/gamerule forceloadAllSublevels false
 ```
 
 Turning it off immediately releases every ticket this mod added. Tickets added by hand with

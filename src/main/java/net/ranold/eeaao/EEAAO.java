@@ -105,7 +105,7 @@ public class EEAAO {
         return level.getGameRules().getBoolean(EEAAOGameRules.RULE_FORCELOAD_ALL_SUBLEVELS);
     }
 
-    /** Called when ForceloadAllSublevels changes, so the toggle takes effect immediately. */
+    /** Called when forceloadAllSublevels changes, so the toggle takes effect immediately. */
     public static void onToggle(final MinecraftServer server, final boolean enabled) {
         int total = 0;
         for (final ServerLevel level : server.getAllLevels()) {
