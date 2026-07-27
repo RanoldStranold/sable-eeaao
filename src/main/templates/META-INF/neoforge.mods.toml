@@ -14,15 +14,7 @@ authors = "${mod_authors}"
 displayTest = "IGNORE_ALL_VERSION"
 
 description = '''
-Keeps every sub-level loaded, always - your airships, cars and everything else keep
-running whether a player is nearby or not. Sub-levels that were already frozen get
-woken up too, including ones in parts of the world nobody has visited.
-
-Toggle any time, no restart needed, with /gamerule forceloadAllSublevels (default: true).
-Setting it to false puts everything back to sleep.
-
-WARNING: this costs performance by design. Every loaded sub-level is physics-simulated
-every tick. Keep your sub-level count sensible.
+It was a pretty ok movie.
 '''
 
 [[dependencies."${mod_id}"]]
